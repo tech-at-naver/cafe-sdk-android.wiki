@@ -1,81 +1,92 @@
->해당 기능은 NAVER CAFE SDK 1.4.0 이상부터 지원합니다.
+## 콜백 리스너
 
-###Callback Listener
+콜백 리스너를 등록해 네이버 카페 SDK에서 발생하는 이벤트를 처리한다.
 
-* NAVER CAFE SDK에서 제공하는 Callback Listener에 대하여 기술합니다.
+> 콜백 리스너는 네이버 카페 SDK 1.4.0 이상부터 지원한다.  
 
+### 네이버 카페 SDK 시작 리스너
 
+OnSdkStartedListener는 네이버 카페 SDK가 시작될 때 발생하는 이벤트는 처리하는 콜백 리스너다.
 
---
-**1. 카페SDK 시작 Listener**
-
-네이버카페SDK 실행 시에 대한 리스너를 등록합니다.
-
-public static void setOnSdkStartedListener(Glink.OnSdkStartedListener onSdkStartedListener)
+처리할 작업은 setOnSdkStartedListener() 메서드에 OnSdkStartedListener를 등록해 구현한다.
 
 ```java
+public static void setOnSdkStartedListener(Glink.OnSdkStartedListener onSdkStartedListener);
+```
 
-   // SDK 시작 리스너 설정.
+다음은 네이버 카페 SDK 시작 리스너를 구현한 예다.
+
+```java
+   // 네이버 카페 SDK 시작 리스너 설정
     Glink.setOnSdkStartedListener(new Glink.OnSdkStartedListener() {
       @Override public void onSdkStarted() {
-        Toast.makeText(MainActivity.this, "SDK 시작", Toast.LENGTH_LONG).show();
+        Toast.makeText(MainActivity.this, "네이버 카페 SDK 시작", Toast.LENGTH_LONG).show();
       }
     });
 ```
 
+### 네이버 카페 SDK 종료 리스너
 
---
-**2. 카페SDK 종료 Listener**
+OnSdkStoppedListener는 네이버 카페 SDK가 종료될 때 발생하는 이벤트를 처리하는 콜백 리스너다.
 
-네이버카페SDK 종료 시에 대한 Listener를 등록합니다.
-
-public static void setOnSdkStoppedListener(Glink.OnSdkStoppedListener onSdkStoppedListener)
+처리할 작업은 setOnSdkStoppedListener() 메서드에 OnSdkStoppedListener를 등록해 구현한다.
 
 ```java
+public static void setOnSdkStoppedListener(Glink.OnSdkStoppedListener onSdkStoppedListener);
+```
 
-   // SDK 종료 리스너 설정.
+다음은 네이버 카페 SDK 종료 리스너를 구현한 예다.
+
+```java
+   // 네이버 카페 SDK 종료 리스너 설정
     Glink.setOnSdkStoppedListener(new Glink.OnSdkStoppedListener() {
       @Override public void onSdkStopped() {
-        Toast.makeText(MainActivity.this, "SDK 종료", Toast.LENGTH_LONG).show();
+        Toast.makeText(MainActivity.this, "네이버 카페 SDK 종료", Toast.LENGTH_LONG).show();
       }
     });
 ```
 
+### App Scheme 리스너
 
---
-**3. 앱스킴 Listener**
+onClickAppSchemeBannerListener는 게임 사용자가 App Scheme으로 이동하는 배너 이미지를 눌렀을 때 발생하는 이벤트를 처리하는 콜백 리스너다.
 
-앱스킴 Listener를 등록합니다. 
+> App Scheme에 관한 자세한 내용은 "[App Scheme](https://github.com/naver/cafe-sdk-android/wiki/[한]-App-Scheme)"을 참고한다.  
 
-자세한 내용은 [[App Scheme|[한] App Scheme]] 을 참조해주세요.
-
-public static void setOnClickAppSchemeBannerListener(
-      OnClickAppSchemeBannerListener onClickAppSchemeBannerListener)
+처리할 작업은 setOnClickAppSchemeBannerListener() 메서드에 OnClickAppSchemeBannerListener를 등록해 구현한다.
 
 ```java
+public static void setOnClickAppSchemeBannerListener( OnClickAppSchemeBannerListener onClickAppSchemeBannerListener);
+```
 
-   // 앱스킴 터치 리스너 설정.
+다음은 App Scheme 리스너를 구현한 예다.
+
+```java
+public static void setOnClickAppSchemeBannerListener( OnClickAppSchemeBannerListener onClickAppSchemeBannerListener)
+
+   // App Scheme 리스너 설정
     Glink.setOnClickAppSchemeBannerListener(new Glink.OnClickAppSchemeBannerListener() {
       @Override public void onClickAppSchemeBanner(String appScheme) {
-        // 카페 관리에서 설정한 appScheme 문자열을 SDK에서 넘겨줍니다.
-        // 각 appScheme 처리를 이곳에서 하시면 됩니다.
+        // 카페 관리에서 설정한 appScheme 문자열을 네이버 카페 SDK에서 넘겨준다.
+        // 각 appScheme을 처리하는 코드를 구현한다.
         Toast.makeText(MainActivity.this, appScheme, Toast.LENGTH_LONG).show();
       }
     });
 ```
 
+### 카페 가입 리스너
 
+OnJoinedListener는 게임 사용자가 네이버 카페 SDK에서 카페에 가입했을 때 발생하는 이벤트를 처리하는 콜백 리스너다.
 
---
-**4. 카페 가입 Listener**
-
-카페 가입 Listener를 등록합니다. 
-
-public static void setOnJoinedListener(Glink.OnJoinedListener onJoinedListener)
+처리할 작업은 setOnJoinedListener() 메서드에 onJoinedListener를 등록해 구현한다.
 
 ```java
+public static void setOnJoinedListener(Glink.OnJoinedListener onJoinedListener);
+```
 
-   // 카페 가입 리스너를 설정.
+다음은 카페 가입 리스너를 구현한 예다.
+
+```java
+   // 카페 가입 리스너 설정
     Glink.setOnJoinedListener(new Glink.OnJoinedListener() {
       @Override public void onJoined() {
         Toast.makeText(MainActivity.this, "카페에 가입하였습니다.", Toast.LENGTH_SHORT).show();
@@ -83,21 +94,20 @@ public static void setOnJoinedListener(Glink.OnJoinedListener onJoinedListener)
     });
 ```
 
---
-**5. 게시글 등록 Listener**
+### 게시글 등록 리스너
 
-게시글 등록 Listener를 등록합니다. 
+OnPostedArticleListener는 사용자가 네이버 카페 SDK에서 게시글을 등록했을 때 발생하는 이벤트를 처리하는 콜백 리스너다.
 
-public static void setOnPostedArticleListener(
-      Glink.OnPostedArticleListener onPostedArticleListener)
+처리할 작업은 setOnPostedArticleListener() 메서드에 OnPostedArticleListener를 등록해 구현한다.
 
 ```java
+public static void setOnPostedArticleListener( Glink.OnPostedArticleListener onPostedArticleListener);
+```
 
-   /** 게시글 등록 Listener를 설정.
-     * @param menuId 게시글이 등록된 menuId
-     * @param imageCount 첨부한 image 갯수
-     * @param videoCount 첨부한 video 갯수
-     **/
+다음은 게시글 등록 리스너를 구현한 예다.
+
+```java
+   // 게시글 등록 리스너 설정
     Glink.setOnPostedArticleListener(new Glink.OnPostedArticleListener() {
       @Override public void onPostedArticle(int menuId, int imageCount, int videoCount) {
         String message = String.format("게시글이 작성되었습니다. (from listener, 메뉴: %d)", menuId);
@@ -106,18 +116,22 @@ public static void setOnPostedArticleListener(
     });
 ```
 
+### 댓글 등록 리스너
 
---
-**6. 댓글 등록 Listener**
+OnPostedCommentListener는 사용자가 네이버 카페 SDK에서 게시글에 댓글을 등록했을 때 발생하는 이벤트를 처리하는 콜백 리스너다.
 
-댓글 등록 Listener를 등록합니다. 
+> 댓글 등록 리스너는 네이버 카페 SDK 1.7.0 이상부터 지원한다.  
 
-public static void setOnPostedCommentListener(
-      Glink.OnPostedCommentListener onPostedCommentListener)
+처리할 작업은 setOnPostedCommentListener() 메서드에 OnPostedCommentListener를 등록해 구현한다.
 
 ```java
+public static void setOnPostedCommentListener( Glink.OnPostedCommentListener onPostedCommentListener);
+```
 
-   // 댓글 등록 리스너를 설정.
+다음은 댓글 등록 리스너를 구현한 예다.
+
+```java
+   // 댓글 등록 리스너 설정
     Glink.setOnPostedCommentListener(new Glink.OnPostedCommentListener() {
       @Override public void onPostedComment(int articleId) {
         String message = String.format("댓글이 작성되었습니다. (from listener, 게시글: %d)", articleId);
@@ -126,78 +140,73 @@ public static void setOnPostedCommentListener(
     });
 ```
 
+### 투표 완료 리스너
 
---
->해당 기능은 NAVER CAFE SDK 1.7.0 이상부터 지원합니다.
+OnVotedListener는 사용자가 네이버 카페 SDK에서 투표가 있는 게시글의 투표를 완료했을 때 발생하는 이벤트를 처리하는 콜백 메서드다.
 
-**7. 투표 완료 Listener**
+> 투표 완료 리스너는 네이버 카페 SDK 1.6.0 이상부터 지원한다.  
 
-투표 완료 Listener를 등록합니다. 
-
-투표가 있는 게시글에서 투표를 하였을 시 발생합니다.
-
-public static void setOnVotedListener(Glink.OnVotedListener listener)
+처리할 작업은 setOnVotedListener() 메서드에 OnVotedListener를 등록해 구현한다.
 
 ```java
+public static void setOnVotedListener(Glink.OnVotedListener listener);
+```
 
-   // 투표 완료 리스너를 설정.
+다음은 투표 완료 리스너를 구현한 예다.
+
+```java
+   // 투표 완료 리스너 설정
     Glink.setOnVotedListener(new Glink.OnVotedListener() {
       @Override public void onVoted(int articleId) {
-        String message = String.format("투표가 완료 되었습니다. (from listener, 게시글: %d)", articleId);
+        String message = String.format("투표가 완료되었습니다. (from listener, 게시글: %d)", articleId);
         Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
       }
     });
 ```
 
+### 위젯 스크린숏 버튼 클릭 리스너
 
---
->해당 기능은 NAVER CAFE SDK 1.6.0 이상부터 지원합니다.
+OnWidgetScreenshotClickListener은 사용자가 카페 위젯에서 스크린숏 버튼을 눌렀을 때 발생하는 이벤트를 처리하는 콜백 리스너다. 위젯 스크린숏 버튼에 관해서는 "[위젯]([한]-위젯)"을 참고한다.
 
-**8. 위젯 스크린샷 버튼 클릭 Listener**
+> 위젯 스크린숏 버튼 클릭 리스너는 네이버 카페 SDK 1.7.0 이상부터 지원한다.  
 
-위젯 스크린샷 버튼 클릭 Listener를 등록합니다. [[위젯|[한] 위젯]]을 참조해 주세요.
+처리할 작업은 setOnWidgetScreenshotClickListener() 메서드에 OnWidgetScreenshotClickListener를 등록해 구현한다.
 
-위젯에서 스크린샷 버튼을 클릭 시에 발생하는 이벤트. 
-
-(해당 이벤트에 스크린샷을 찍는 기능을 넣어야 스크린샷이 동작합니다)
-
-
-public static void setOnWidgetScreenshotClickListener(Glink.OnWidgetScreenshotClickListener onWidgetScreenshotClickListener);
 ```java
+public static void setOnWidgetScreenshotClickListener(Glink.OnWidgetScreenshotClickListener onWidgetScreenshotClickListener);
+```
 
-  /**
-   * 위젯 스크린샷 버튼 클릭 리스너를 설정합니다.
-   */
+다음은 위젯 스크린숏 버튼 클릭 리스너를 구현한 예다. 스크린숏을 캡처하는 기능을 콜백 리스너에 구현해야 스크린숏 버튼을 눌렀을 때 화면을 캡처할 수 있다.
+
+```java
+  // 위젯 스크린숏 버튼 클릭 리스너 설정
   Glink.setOnWidgetScreenshotClickListener(new Glink.OnWidgetScreenshotClickListener() {
       @Override public void onScreenshotClick() {
-        //TODO 스크린 캡쳐 및 CAFE SDK 실행. (아래는 sudo 코드)
+        //TODO 스크린 캡처 및 네이버 CAFE SDK 실행(아래는 sudo 코드)
         String uri = screenCapture();
         Glink.startImageWrite(getActivity(), "title", uri);
       }
     });
 ```
 
+### 녹화 완료 리스너
 
---
->해당 기능은 NAVER CAFE SDK 1.7.0 이상부터 지원합니다.
+onRecordFinishListener는 네이버 카페 SDK에서 동영상 녹화가 완료되면 발생하는 이벤트를 처리하는 콜백 리스너다.
 
-**9. 녹화 완료 Listener**
+처리할 작업은 setOnRecordFinishListener() 메서드에 OnRecordFinishListener를 등록해 구현한다.
 
-녹화 완료 Linstener를 등록합니다.
-
-녹화 완료시 이벤트가 발생합니다.
-
-public static void setOnRecordFinishListener(OnRecordFinishListener onRecordFinishListener) 
 ```java
+public static void setOnRecordFinishListener(OnRecordFinishListener onRecordFinishListener);
+```
 
-  /** 녹화 완료 리스너 등록
-   * 동영상 녹화 기능을 사용 할지 결정한다
-   *
-   * @param uri 동영상이 녹화된 파일 경로에 대한 uri
-   */
+다음은 녹화 완료 리스너를 구현한 예다.
+
+```java
+  // 녹화 완료 리스너 설정
   Glink.setOnRecordFinishListener(new Glink.OnRecordFinishListener() {
       @Override public void onRecordFinished(String uri) {
         Glink.startVideoWrite(MainActivity.this, -1, "title", "subject", uri);
       }
     });
 ```
+

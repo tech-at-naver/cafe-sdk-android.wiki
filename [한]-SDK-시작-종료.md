@@ -1,208 +1,207 @@
-###SDK 시작/종료
+## 네이버 카페 SDK 시작과 종료
 
-* NAVER CAFE SDK를 시작/종료하기 위한 메소드에 대하여 기술합니다.
+네이버 카페 SDK를 특정한 탭이 선택된 상태로 시작하거나 네이버 카페 SDK를 종료한다.
 
+### startHome() 메서드
 
-
---
-**1. StartHome**
-
-네이버카페SDK를 기본 탭(home)으로 실행
-
-public static void startHome(Activity activity)
+홈 탭이 선택된 상태로 네이버 카페 SDK 화면을 연다.
 
 ```java
+public static void startHome(Activity activity);
+```
 
+다음은 startHome() 메서드를 구현한 예다.
+
+```java
    /**
-   * home 탭으로 시작.
+   * 홈 탭으로 시작
    */
   Glink.startHome(activity)
 ```
 
---
-**2. startNotice**
+### startNotice() 메서드
 
-네이버카페SDK를 공지 탭(notice)으로 실행
-
-public static void startNotice(Activity activity)
+공지 사항 탭이 선택된 상태로 네이버 카페 SDK 화면을 연다.
 
 ```java
+public static void startNotice(Activity activity);
+```
 
+다음은 startNotice() 메서드를 구현한 예다.
+
+```java
    /**
-   * notice 탭으로 시작.
+   * 공지 사항 탭으로 시작
    */
   Glink.startNotice(activity)
 ```
 
---
-**3. startEvent**
+### startEvent() 메서드
 
-네이버카페SDK를 이벤트 탭(event)으로 실행
-
-public static void startEvent(Activity activity)
+이벤트 탭이 선택된 상태로 네이버 카페 SDK를 시작한다.
 
 ```java
+public static void startEvent(Activity activity);
+```
 
+다음은 startEvent() 메서드를 구현한 예다.
+
+```java
    /**
-   * event 탭으로 시작.
+   * 이벤트 탭으로 시작
    */
   Glink.startEvent(activity)
 ```
 
---
-**4. startMenu**
+### startMenu() 메서드
 
-네이버카페SDK를 메뉴 탭(menu)으로 실행
-
-public static void startMenu(Activity activity)
+게시판 탭이 선택된 상태로 네이버 카페 SDK 화면을 연다.
 
 ```java
+public static void startMenu(Activity activity);
+```
 
+다음은 startMenu() 메서드를 구현한 예다.
+
+```java
    /**
-   * menu 탭으로 시작.
+   * 게시판 탭으로 시작
    */
   Glink.startMenu(activity)
 ```
 
---
-**5. startMenu(특정 게시판)**
+### startMenu() 메서드: 특정 게시글 표시
 
-네이버카페SDK를 특정 게시판으로 실행
-
-public static void startMenu(Activity activity, int menuId)
+게시판 탭에 특정한 게시글이 보이게 네이버 카페 SDK 화면을 연다.
 
 ```java
+public static void startMenu(Activity activity, int menuId);
+```
 
+다음은 네이버 카페 SDK 화면의 게시판 탭에 특정한 게시글이 보이게 startMenu() 메서드를 구현한 예다.
+
+```java
    /**
-   * 특정 menu 탭으로 시작.
+   * 게시판 탭에 특정 게시글이 보이게 시작
    */
   Glink.startMenu(activity, 1);
 ```
 
+### startProfile() 메서드
 
---
-**6. startProfile**
-
-네이버카페SDK를 프로필 탭(profile)으로 실행
-
-public static void startProfile(Activity activity)
+프로필 탭이 선택된 상태로 네이버 카페 SDK 화면을 연다.
 
 ```java
+public static void startProfile(Activity activity);
+```
 
+다음은 startProfile() 메서드를 구현한 예다.
+
+```java
    /**
-   * profile 탭으로 시작.
+   * 프로필 탭으로 시작
    */
   Glink.startProfile(activity)
 ```
 
+### startArticle() 메서드
 
---
-**7. startArticle**
-
-네이버카페SDK를 특정 게시글로 실행
-
-public static void startArticle(Activity activity, int articleId)
+네이버 카페 SDK를 특정 게시글로 실행
 
 ```java
+public static void startArticle(Activity activity, int articleId);
+```
 
+다음은 startArticle() 메서드를 구현한 예다.
+
+```java
    /**
-   * 특정 게시글로 바로 시작.
+   * 특정 게시글로 바로 시작
    */
   Glink.startArticle(activity, 121);
 ```
 
+### startWrite() 메서드
 
---
-**8. startWrite**
-
-네이버카페SDK를 글쓰기 작성 화면으로 실행
-
-public static void startWrite(Activity activity, int menuId, String subject, String text)
+게시판 글쓰기 화면을 연다.
 
 ```java
+public static void startWrite(Activity activity, int menuId, String subject, String text);
+```
 
+다음은 startWrite() 메서드를 구현한 예다.
+
+```java
    /**
-   * 글쓰기 작성화면 시작.
-   *
-   * @param menuId 메뉴 아이디를 세팅하면, 해당 메뉴를 선택한 상태로 글쓰기 화면에 진입합니다. (설정하지 않을 경우 -1)
-   * @param subject 게시글 제목 (null이면 빈 제목으로 진입)
-   * @param text 본문 (null이면 빈 본문으로 진입)
+   * 글쓰기 작성 화면 시작
    */
   Glink.startWrite(activity, 1, "title", "text")
 ```
 
+### startImageWrite() 메서드
 
---
-**9. startImageWrite**
-
-네이버카페SDK를 이미지 첨부 글쓰기 작성 화면으로 실행
-
-public static void startImageWrite(Activity activity, int menuId, String subject, String text, String imageUri)
+이미지가 첨부된 상태로 게시판 글쓰기 화면을 연다.
 
 ```java
+public static void startImageWrite(Activity activity, int menuId, String subject, String text, String imageUri);
+```
 
+다음은 startImageWrite() 메서드를 구현한 예다.
+
+```java
    /**
-   * 글쓰기 작성화면 시작.
-   *
-   * @param menuId 메뉴 아이디를 세팅하면, 해당 메뉴를 선택한 상태로 글쓰기 화면에 진입합니다. (설정하지 않을 경우 -1)
-   * @param subject 게시글 제목 (null이면 빈 제목으로 진입)
-   * @param text 본문 (null이면 빈 본문으로 진입)
-   * @param imageUri 유효한 경로이면 이미지를 첨부하여 글쓰기 화면에 진입합니다.
+   * 글쓰기 작성 화면 시작
    */
   Glink.startImageWrite(activity, 1, "title", "text", imageUri)
 ```
 
+### startVideoWrite() 메서드
 
---
-**10. startVideoWrite**
-
-네이버카페SDK를 동영상 첨부 글쓰기 작성 화면으로 실행
-
-public static void startVideoWrite(Activity activity, int menuId, String subject, String text, String videoUri)
+동영상이 첨부된 상태로 게시판 글쓰기 화면을 연다.
 
 ```java
-
-   /**
-   * 글쓰기 작성화면 시작.
-   *
-   * @param menuId 메뉴 아이디를 세팅하면, 해당 메뉴를 선택한 상태로 글쓰기 화면에 진입합니다. (설정하지 않을 경우 -1)
-   * @param subject 게시글 제목 (null이면 빈 제목으로 진입)
-   * @param text 본문 (null이면 빈 본문으로 진입)
-   * @param videoUri 유효한 경로이면 동영상을 첨부하여 글쓰기 화면에 진입합니다.
-   */
-  Glink.startImageWrite(activity, 1, "title", "text", videoUri)
+public static void startVideoWrite(Activity activity, int menuId, String subject, String text, String videoUri);
 ```
 
-
---
-**11. stop**
-
-네이버카페SDK를 종료합니다.
-
-public static void stop(final Activity activity)
+다음은 startVideoWrite() 메서드를 구현한 예다.
 
 ```java
-
    /**
-   * 카페 SDK를 종료합니다.
+   * 글쓰기 작성 화면 시작
+   */
+  Glink.startVideoWrite(activity, 1, "title", "text", videoUri)
+```
+
+### stop() 메서드
+
+네이버 카페 SDK 화면을 바로 닫고 네이버 카페 SDK를 종료한다.
+
+```java
+public static void stop(final Activity activity);
+```
+
+다음은 stop() 메서드를 구현한 예다.
+
+```java
+   /**
+   * 네이버 카페 SDK 종료
    */
   Glink.stop(activity)
 ```
 
+### isShowGlink() 메서드
 
---
-**12. isShowGlink**
-
-카페 SDK가 노출되어 있는지 체크합니다
-
-public static boolean isShowGlink(Activity activity)
+네이버 카페 SDK 화면이 열려 있는지 확인한다.
 
 ```java
+public static boolean isShowGlink(Activity activity);
+```
 
+다음은 isShowGlink() 메서드를 구현한 예다.
+
+```java
    /**
-   * 카페 SDK가 노출되어 있는지 체크합니다.
-   *
-   * @return true이면 노출된 상태이고, false이면 노출되지 않은 상태입니다.
+   * 네이버 카페 SDK 화면이 열려 있는지 확인한다.
    */
   Glink.isShowGlink(activity)
 ```
